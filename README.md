@@ -1,4 +1,4 @@
-# expense-tracker
+# Expense Tracker
 
 ## Overview
 A full-stack expense tracking application built with React, TypeScript, 
