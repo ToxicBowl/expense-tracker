@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import './ExpenseForm.css';
 
 // Form data interface
 interface ExpenseFormData {

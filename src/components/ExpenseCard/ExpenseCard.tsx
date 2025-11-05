@@ -18,7 +18,7 @@ Error I Fixed:
 
 
 import React from 'react';
-import './ExpenseCard.css';
+
 
 
 
