@@ -75,34 +75,60 @@ const ExpenseCard: React.FC<ExpenseCardProps> = ({
   });
 
   return (
-    <article className={`expense-card ${highlighted ? "highlighted" : ""}`}>
-      <div className="expense-header">
-        
-        {/* Only show category if enabled */}
-        {showCategory && (
-          <span className="expense-category">{category}</span>
-        )}
+    <article
+  className={`
+    bg-white rounded-lg p-4 mb-3 shadow-md
+    hover:shadow-lg transition-all duration-200
+    border-l-4 relative cursor-pointer
+    ${highlighted ? "border-l-orange-500 bg-orange-50" : "border-l-blue-500"}
+  `}
+>
+  <div className="flex justify-between items-center mb-2">
+    
+    {/* Only show category if enabled */}
+    {showCategory && (
+      <span className="
+        inline-block bg-blue-500 text-white 
+        px-2 py-1 rounded text-xs font-semibold uppercase
+      ">
+        {category}
+      </span>
+    )}
 
-        <time className="expense-date" dateTime={date}>
-          {formattedDate}
-        </time>
-      </div>
-      
-      <div className="expense-body">
-        <h3 className="expense-description">{description}</h3>
-        <p className="expense-amount">{formattedAmount}</p>
+    <time className="text-sm text-gray-500" dateTime={date}>
+      {formattedDate}
+    </time>
+  </div>
 
-        {/* Show delete button only if onDelete was passed */}
-        {onDelete && (
-          <button 
-            className="expense-delete-button"
-            onClick={() => onDelete(id)}
-          >
-            Delete
-          </button>
-        )}
-      </div>
-    </article>
+  <div className="space-y-2">
+    <h3 className="text-base font-medium text-gray-900">
+      {description}
+    </h3>
+
+    <p className="text-lg font-bold text-green-600">
+      {formattedAmount}
+    </p>
+
+    {/* Delete button only if onDelete exists */}
+    {onDelete && (
+      <button
+        onClick={() => onDelete(id)}
+        aria-label="Delete expense"
+        className="
+          absolute top-2 right-2
+          bg-red-500 hover:bg-red-600
+          text-white rounded-full
+          w-6 h-6 flex items-center justify-center
+          text-base leading-none
+          cursor-pointer transition-colors duration-200
+          focus:outline-none focus:ring-2 focus:ring-red-400
+        "
+      >
+        ×
+      </button>
+    )}
+  </div>
+</article>
   );
 };
 export default ExpenseCard;
