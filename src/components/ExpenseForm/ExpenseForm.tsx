@@ -83,71 +83,108 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ onSubmit }) => {
   };
 
   return (
-    <form className="expense-form" onSubmit={handleSubmit}>
-      <h3>Add New Expense</h3>
-      
-      <div className="form-group">
-        <label htmlFor="description">Description *</label>
-        <input
-          type="text"
-          id="description"
-          name="description"
-          value={formData.description}
-          onChange={handleInputChange}
-          placeholder="What did you spend money on?"
-          required
-        />
-      </div>
+    <form 
+  onSubmit={handleSubmit}
+  className="
+    bg-white rounded-lg p-6 mb-8 shadow border border-gray-200
+  "
+>
+  <h3 className="text-xl font-bold text-gray-800 mb-5">
+    Add New Expense
+  </h3>
 
-      <div className="form-row">
-        <div className="form-group">
-          <label htmlFor="amount">Amount *</label>
-          <input
-            type="number"
-            id="amount"
-            name="amount"
-            value={formData.amount}
-            onChange={handleInputChange}
-            placeholder="0.00"
-            step="0.01"
-            min="0"
-            required
-          />
-        </div>
+  <div className="mb-4">
+    <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="description">
+      Description *
+    </label>
+    <input
+      type="text"
+      id="description"
+      name="description"
+      value={formData.description}
+      onChange={handleInputChange}
+      placeholder="What did you spend money on?"
+      required
+      className="
+        w-full border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-700 
+        focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+      "
+    />
+  </div>
 
-        <div className="form-group">
-          <label htmlFor="category">Category</label>
-          <select
-            id="category"
-            name="category"
-            value={formData.category}
-            onChange={handleInputChange}
-          >
-            <option value="Food">Food</option>
-            <option value="Transportation">Transportation</option>
-            <option value="Entertainment">Entertainment</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-      </div>
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="mb-4">
+      <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="amount">
+        Amount *
+      </label>
+      <input
+        type="number"
+        id="amount"
+        name="amount"
+        value={formData.amount}
+        onChange={handleInputChange}
+        placeholder="0.00"
+        step="0.01"
+        min="0"
+        required
+        className="
+          w-full border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-700 
+          focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+        "
+      />
+    </div>
 
-      <div className="form-group">
-        <label htmlFor="date">Date</label>
-        <input
-          type="date"
-          id="date"
-          name="date"
-          value={formData.date}
-          onChange={handleInputChange}
-          required
-        />
-      </div>
+    <div className="mb-4">
+      <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="category">
+        Category
+      </label>
+      <select
+        id="category"
+        name="category"
+        value={formData.category}
+        onChange={handleInputChange}
+        className="
+          w-full border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-700 
+          focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+        "
+      >
+        <option value="Food">Food</option>
+        <option value="Transportation">Transportation</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+  </div>
 
-      <button type="submit" className="submit-button">
-        Add Expense
-      </button>
-    </form>
+  <div className="mb-4">
+    <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="date">
+      Date
+    </label>
+    <input
+      type="date"
+      id="date"
+      name="date"
+      value={formData.date}
+      onChange={handleInputChange}
+      required
+      className="
+        w-full border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-700 
+        focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+      "
+    />
+  </div>
+
+  <button
+    type="submit"
+    className="
+      bg-indigo-600 text-white px-4 py-2 rounded-md 
+      hover:bg-indigo-700 transition font-medium w-full md:w-auto
+    "
+  >
+    Add Expense
+  </button>
+</form>
   );
 };
 
