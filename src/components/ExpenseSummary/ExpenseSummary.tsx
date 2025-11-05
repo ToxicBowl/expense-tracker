@@ -25,24 +25,33 @@ const ExpenseSummary: React.FC<ExpenseSummaryProps> = ({
   }).format(totalAmount);
 
   return (
-    <section className="expense-summary">
-      <div className="summary-header">
-        <h2>Expense Summary</h2>
-        <span className="summary-period">{period}</span>
-      </div>
-      
-      <div className="summary-stats">
-        <div className="stat-item">
-          <span className="stat-label">Total Spent</span>
-          <span className="stat-value">{formattedTotal}</span>
-        </div>
-        
-        <div className="stat-item">
-          <span className="stat-label">Expenses</span>
-          <span className="stat-value">{expenseCount}</span>
-        </div>
-      </div>
-    </section>
+    <section className="bg-white rounded-lg p-6 mb-8 shadow-sm border border-gray-200">
+  <div className="flex justify-between items-center mb-5 pb-4 border-b border-gray-200 flex-col md:flex-row md:text-left text-center gap-3 md:gap-0">
+    <h2 className="text-2xl font-bold text-gray-800 md:text-2xl text-xl">
+      Expense Summary
+    </h2>
+
+    <span className="bg-gray-100 text-gray-500 px-3 py-1.5 rounded-full text-sm font-medium">
+      {period}
+    </span>
+  </div>
+
+  <div className="flex gap-8 md:flex-row flex-col md:gap-8 gap-5">
+    <div className="flex flex-col items-center flex-1">
+      <span className="text-sm font-medium text-gray-500 mb-2 text-center">Total Spent</span>
+      <span className="text-2xl md:text-3xl font-bold text-gray-800 text-center">
+        {formattedTotal}
+      </span>
+    </div>
+
+    <div className="flex flex-col items-center flex-1">
+      <span className="text-sm font-medium text-gray-500 mb-2 text-center">Expenses</span>
+      <span className="text-2xl md:text-3xl font-bold text-gray-800 text-center">
+        {expenseCount}
+      </span>
+    </div>
+  </div>
+</section>
   );
 };
 
