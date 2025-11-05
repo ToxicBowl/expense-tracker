@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import ExpenseCard from '../ExpenseCard/ExpenseCard';
 import type { ExpenseCardProps } from '../ExpenseCard/ExpenseCard';
-import './ExpenseList.css';
+
 
 // Type for expense data (reusing interface from ExpenseCard)
 type Expense = ExpenseCardProps;
@@ -60,48 +60,67 @@ interface ExpenseListProps {
   };
 
   return (
-    <div className="expense-list">
-      <div className="expense-controls">
-        <h2>Your Expenses</h2>
-        
-        <div className="filter-controls">
-          <label htmlFor="category-filter">Filter by category:</label>
-          <select 
-            id="category-filter"
-            value={filterCategory}
-            onChange={handleCategoryChange}
-            className="category-select"
-          >
-            <option value="All">All Categories</option>
-            <option value="Food">Food</option>
-            <option value="Transportation">Transportation</option>
-            <option value="Entertainment">Entertainment</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-      </div>
+    <div className="
+  bg-white rounded-lg p-6 mb-8 shadow border border-gray-200
+">
 
-      <div className="expense-summary">
-        <p>
-          Total: ${filteredTotal.toFixed(2)} ({filteredExpenses.length} expenses)
-        </p>
-      </div>
+  {/* Header + Filter Controls */}
+  <div className="
+    flex justify-between items-center mb-6 
+    flex-col md:flex-row gap-4
+  ">
+    <h2 className="text-2xl font-bold text-gray-800">
+      Your Expenses
+    </h2>
 
-      <div className="expense-items">
-        {filteredExpenses.length === 0 ? (
-          <p className="no-expenses">
-            No expenses found. Add some expenses to get started!
-          </p>
-        ) : (
-          filteredExpenses.map(expense => (
-            <ExpenseCard
-              key={expense.id}
-              {...expense}
-            />
-          ))
-        )}
-      </div>
+    <div className="flex items-center gap-2">
+      <label htmlFor="category-filter" className="text-sm font-medium text-gray-700">
+        Filter by category:
+      </label>
+
+      <select
+        id="category-filter"
+        value={filterCategory}
+        onChange={handleCategoryChange}
+        className="
+          border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-700
+          focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+          cursor-pointer
+        "
+      >
+        <option value="All">All Categories</option>
+        <option value="Food">Food</option>
+        <option value="Transportation">Transportation</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Other">Other</option>
+      </select>
     </div>
+  </div>
+
+  {/* Summary */}
+  <div className="
+    flex justify-between items-center 
+    bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6
+    flex-col md:flex-row gap-2 text-center md:text-left
+  ">
+    <p className="text-gray-700 font-medium">
+      Total: ${filteredTotal.toFixed(2)} ({filteredExpenses.length} expenses)
+    </p>
+  </div>
+
+  {/* Expense List / Empty State */}
+  <div>
+    {filteredExpenses.length === 0 ? (
+      <p className="text-center py-10 text-gray-500">
+        No expenses found. Add some expenses to get started!
+      </p>
+    ) : (
+      filteredExpenses.map(expense => (
+        <ExpenseCard key={expense.id} {...expense} />
+      ))
+    )}
+  </div>
+</div>
   );
 };
 
